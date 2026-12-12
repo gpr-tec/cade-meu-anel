@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cadê Meu Anel?</title>
+<style>
+:root{--ink:#113d2c;--sub:#50675a;--line:#dee9de;--accent:#12663e;--tint:#dcf2dc;--paper:#fbfdf8;--past:#496721;--soft:#eff4d5;color:var(--ink);background:#e6efe6;font:16px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums;accent-color:var(--accent);caret-color:var(--accent);scrollbar-color:#adcbb4 transparent}
+*{box-sizing:border-box}
+::selection{background:#b3ecc9;color:var(--ink)}
+body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;gap:clamp(32px,8vw,140px);padding:24px}
+button,input,textarea,select{color:inherit;font:inherit;min-height:44px}
+button{border:0;cursor:pointer;background:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;font-weight:550;border-radius:12px;touch-action:manipulation}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:active{transform:scale(.98)}
+svg{width:22px;height:22px;flex:none;vertical-align:middle}
+h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-.035em}h2{font-size:19px;letter-spacing:-.02em}p{line-height:1.5;color:var(--sub)}
+aside{width:280px}aside h1{font:italic 40px Georgia,serif;letter-spacing:-.04em}aside p{font-size:15px;margin:14px 0 24px}
+aside button{justify-content:start;text-align:left;width:100%;padding:14px;gap:14px;margin:4px 0}
+aside [aria-pressed=true]{background:var(--ink);color:white}
+aside small{display:block;color:var(--sub);line-height:1.55;margin:22px 0}
+#app{width:min(420px,100%);height:min(864px,calc(100dvh - 48px));display:flex;flex-direction:column;background:var(--paper);border-radius:38px;overflow:hidden;box-shadow:0 24px 68px #17332325}
+main{padding:26px 24px;overflow:auto;flex:1;scrollbar-width:thin}
+nav{display:flex;justify-content:space-evenly;border-top:1px solid var(--line);padding:8px 0 max(12px,env(safe-area-inset-bottom))}
+nav button{flex-direction:column;min-width:86px;color:var(--sub);font-size:12px;gap:4px}
+nav button[aria-current=page]{color:var(--accent);font-weight:700}
+nav svg{height:24px;width:24px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.muted,small{color:var(--sub);font-size:14px;line-height:1.45}
+.action{background:var(--ink);color:white;width:100%;min-height:52px;border-radius:15px;font-size:16px;font-weight:600}
+.action:hover{background:#226447}
+.link{color:var(--accent);font-size:15px}
+.line{border-bottom:1px solid var(--line);min-height:58px;padding:9px 0}
+.dial{display:grid;place-items:center;margin:16px auto 18px;width:min(100%,clamp(208px,31dvh,280px));aspect-ratio:1}
+.dial>*{grid-area:1/1}.dial svg{width:100%;height:100%}
+.dial div{text-align:center;font-size:15px;font-weight:550}
+.dial b{display:block;font-size:clamp(48px,8.3dvh,74px);line-height:1.12;letter-spacing:-.04em;font-weight:550}
+.dial .muted{margin-top:6px;font-size:13px}
+.event{margin-bottom:18px;align-items:center}.event h2{font-size:20px}.event p{font-size:15px;margin-top:4px}
+.banner{background:var(--tint);border-radius:14px;padding:14px;font-size:15px;line-height:1.45;color:var(--ink);margin:12px 0}
+.group{margin-top:24px}.entry{padding:12px 0;display:flex;gap:10px;align-items:center;overflow-wrap:anywhere;font-size:15px}
+.entry svg{color:var(--accent)}
+#scenes{display:none}
+.tools{display:flex;justify-content:space-between;margin-top:12px}
+.tools button{flex-direction:column;font-size:13px;font-weight:500;gap:8px;padding:6px 2px;min-width:22%}
+.tools svg{background:var(--tint);border-radius:50%;padding:12px;width:48px;height:48px;color:var(--accent)}
+.tools button:nth-child(3) svg,.tools button:nth-child(4) svg{color:var(--past);background:var(--soft)}
+.month{margin:18px 0 10px}.month h2:first-letter,.date:first-letter{text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px 0}
+.grid .muted{font-size:12px;padding-bottom:8px}
+.grid button{position:relative;min-width:0;padding:0 0 5px;font-weight:450;border-radius:10px}
+.grid .wear{background:var(--tint)}.grid .pause{background:var(--soft)}
+.grid button[aria-pressed=true]{background:var(--ink);color:white;font-weight:700}
+.grid .mark:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:currentColor;bottom:5px}
+.keys{display:flex;gap:16px;align-items:center;margin-top:14px;font-size:13px;color:var(--sub)}
+.keys span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:#6eb994}
+.keys span+span:before{background:#aac065}
+label{display:block;font-size:15px;font-weight:500}
+input,textarea,select{border:1px solid #bcd2bf;padding:9px;border-radius:10px;background:white;max-width:100%;min-width:0}
+input[type=number]{width:78px}input[type=checkbox]{width:22px;margin:0 4px}
+textarea{display:block;width:100%;margin-top:8px;resize:vertical}
+dialog{padding:24px;border:0;border-radius:24px;background:var(--paper);color:var(--ink);width:min(392px,94vw);max-height:92dvh;overflow:auto}
+dialog::backdrop{background:#152b2268}
+dialog h2{font-size:23px}dialog p{font-size:15px;margin:12px 0}dialog .action,form .action{margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chips label{cursor:pointer;position:relative;display:flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips label:has(:checked){background:var(--ink);color:white}
+.chips label:has(:focus-visible){outline:2px solid var(--accent)}
+@media(max-width:740px){body{display:block;padding:0;background:var(--paper)}aside{display:none}#app{margin:auto;border-radius:0;box-shadow:none;height:100dvh;width:min(100%,540px)}main{padding:calc(15px + env(safe-area-inset-top)) 20px 16px}#scenes{display:flex;justify-content:center;gap:6px;color:var(--sub);font-size:12px;min-height:36px;padding:4px 10px;border-radius:0;background:#e4f1e8}#scenes svg{width:16px} .dial{width:min(100%,clamp(184px,30dvh,268px))}}
+@media(max-width:360px){main{padding-inline:12px}.tools button{font-size:12px}dialog{padding:17px}}
+.mascot .eyes,.mascot .shine{transform-box:fill-box;transform-origin:center}
+nav{position:relative}
+#receipt{position:absolute;bottom:calc(100% + 12px);max-width:94%;padding:10px 18px;display:flex;align-items:center;gap:10px;background:#103c2f;color:white;border-radius:24px;box-shadow:0 5px 18px #06281728;pointer-events:none;font-size:15px}
+#receipt svg{color:#b7f479}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+[hidden],.native aside,.native #scenes{display:none!important}
+.native{display:block;padding:0;background:var(--paper)}
+.native #app{margin:auto;width:min(100%,620px);height:100vh;height:100dvh;border-radius:0;box-shadow:none}
+.native main{padding:16px 20px 24px}
+button,input,select,.chips label{min-height:48px}
+.grid button{min-height:46px}
+nav button[aria-current=page]{background:var(--tint);border-radius:20px}
+nav{background:#f2f8ee}
+.action{border-radius:26px;background:#10543b}
+.mascot{width:66px;height:66px;border-radius:30%;overflow:hidden}
+.welcome,.today-title{display:flex;align-items:center;gap:14px}
+.welcome{margin:10px 0 25px}
+.welcome p{font-size:14px;margin-top:5px}
+.heart{color:var(--accent);width:16px;height:16px}
+.brand{font:italic 600 clamp(24px,7.7vw,34px)/1.1 Georgia,serif;letter-spacing:-.035em;color:var(--ink)}
+.today-title{gap:10px}
+.today-title .mascot{width:34px;height:34px}
+@media(max-width:360px){.welcome{gap:10px}.welcome .mascot{width:54px;height:54px}}
+select{width:100%;margin-top:7px}
+.line input:not([type=checkbox]){max-width:55%}
+.group small{display:block;margin:8px 0}
+.guide{margin-top:18px;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+.guide button{padding:4px 0}
+.tips-link{width:100%;justify-content:flex-start;padding:6px 2px;font-size:15px;color:var(--accent)}
+.tips-link svg:last-child{margin-left:auto}
+.tips h3{margin:16px 0 6px;font-size:17px}
+.tips p{margin:6px 0}
+.tips .link{padding-inline:0}
+.tips section+section{border-top:1px solid var(--line)}
+.tips .limit{background:var(--tint);color:var(--ink);padding:12px;border-radius:12px}
+#review{padding:12px;margin-bottom:12px;border-radius:12px;font-size:15px;line-height:1.45}.warning{color:#784515;background:#fff1dc}
+.grid .forecast{outline:1px dashed #7e9980;outline-offset:-3px}
+button.full{width:100%} .entry{white-space:pre-line}
+@media(max-height:760px){.dial{width:194px;margin:4px auto}.dial b{font-size:44px}.dial .muted{font-size:11px}.dial div{font-size:13px}}
+</style>
+<body>
+<aside></aside>
+<section id="app"><button id="scenes" data-do="scenes"></button><main></main><nav aria-label="Navegação"></nav></section>
+<dialog aria-labelledby="heading"></dialog>
+<script>
+const mascot='<svg class="mascot" viewBox="0 0 108 108" aria-hidden="true"><path fill="#0B513A" stroke="none" d="M0 0H108V108H0Z"/><path fill="#083E30" stroke="none" d="M18 60a36 36 0 1 0 72 0a36 36 0 1 0 -72 0"/><path fill="#B7F479" stroke="none" d="M17 54a37 37 0 1 0 74 0a37 37 0 1 0 -74 0"/><path fill="#0B513A" stroke="none" d="M28 54a26 26 0 1 0 52 0a26 26 0 1 0 -52 0"/><path fill="#EDFFCE" stroke="none" d="M26 39Q33 26 48 24Q51 23 51 26Q51 28 48 28Q35 31 30 41Q28 44 26 42Z"/><g class="eyes"><path fill="#FFFFFF" stroke="none" d="M37 51a10 14 0 1 0 20 0a10 14 0 1 0 -20 0M58 49a9 13 0 1 0 18 0a9 13 0 1 0 -18 0"/><g class="look"><path fill="#063E30" stroke="none" d="M46 51a5 8 0 1 0 10 0a5 8 0 1 0 -10 0M66 49a4.5 7.5 0 1 0 9 0a4.5 7.5 0 1 0 -9 0"/><path fill="#FFFFFF" stroke="none" d="M48 48a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0M68 46a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0"/></g></g><path fill="#FFCA9C" stroke="none" d="M32 64a5 2.6 0 1 0 10 0a5 2.6 0 1 0 -10 0M70 61a4 2.5 0 1 0 8 0a4 2.5 0 1 0 -8 0"/><path fill="#EBFFD7" stroke="none" d="M50 68Q56 71 61 66Q63 65 63 67Q59 75 49 71Q47 69 50 68"/><path class="shine" fill="#E2FF98" stroke="none" d="M87 12Q88 21 96 22Q88 23 87 32Q86 23 78 22Q86 21 87 12"/></svg>'
+const paths={
+book:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14',
+today:'M21 12a9 9 0 1 1-9-9 M12 7a5 5 0 1 0 5 5 M19 3v5m-2.5-2.5h5',
+cal:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2 M7 3v4m10-4v4M3 10h18 M8 14h1m5 0h1m-7 3h1',
+prefs:'M3 7h4m4 0h10M3 17h10m4 0h4 M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+mood:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 10v.5m6-.5v.5M8.5 14q3.5 5 7 0',
+drop:'M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0C19 10 14 6 12 2ZM9 15q0 2 2 2',
+note:'M5 3h14q1 0 1 1v11l-6 6H5q-1 0-1-1V4q0-1 1-1ZM14 21v-6h6M8 8h8m-8 4h4',
+edit:'M4 15 16 3q1-1 2 0l3 3-13 13-5 1zM14 5l5 5',
+clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2',
+left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',undo:'M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12',
+check:'M4 12l5 5L20 6',pause:'M8 5v14M16 5v14',alert:'M12 8v5m0 4v.2 M10 4q2-3 4 0l8 14q1 3-2 3H4q-3 0-2-3z',plus:'M5 12h14M12 5v14'}
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+const $=s=>document.querySelector(s), main=$('main'),modal=$('dialog')
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const native=typeof Device!=='undefined'
+// Keep the schedule synchronous. Motion only decorates the already committed view.
+const motionQuery=matchMedia('(prefers-reduced-motion: reduce)')
+let systemMotion=!native||Device.motion()
+const moves=()=>systemMotion&&!motionQuery.matches&&typeof main.animate==='function'
+const smooth='cubic-bezier(.18,.82,.22,1)'
+function play(el,frames,ms,delay=0,easing=smooth){
+ if(el&&moves())el.animate(frames,{duration:ms,delay,easing,fill:'backwards'})
+}
+function glance(){
+ const face=$('main .mascot')
+ if(!face||!moves())return
+ play(face,[{transform:'rotate(0)'},{transform:'rotate(-9deg) translateY(-2px)',offset:.4},{transform:'rotate(3deg)',offset:.78},{transform:'none'}],650,40,'ease-in-out')
+ play(face.querySelector('.look'),[{transform:'translateX(0)'},{transform:'translateX(-7px)',offset:.34},{transform:'translateX(-7px)',offset:.68},{transform:'translateX(0)'}],850,80,'ease-in-out')
+ play(face.querySelector('.eyes'),[{transform:'scaleY(1)'},{transform:'scaleY(.07)'},{transform:'scaleY(1)'}],165,635,'ease-in-out')
+ play(face.querySelector('.shine'),[{transform:'scale(.4) rotate(-35deg)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],580,230)
+}
+function sweep(){
+ const dial=$('.dial')
+ if(!dial||!moves())return
+ const ticks=dial.querySelectorAll('path')
+ play(dial.querySelector('svg'),[{transform:'rotate(-13deg) scale(.92)',opacity:.28},{transform:'none',opacity:1}],610)
+ if(ticks.length<=30)ticks.forEach((tick,i)=>{
+  play(tick,[{opacity:0},{opacity:1}],180,Math.round(480*i/ticks.length))
+ })
+ play(dial.querySelector('b'),[{transform:'translateY(7px) scale(.9)',opacity:.5},{transform:'translateY(-1px) scale(1.035)',offset:.64},{transform:'none',opacity:1}],435,35)
+}
+function receipt(message){
+ const box=document.createElement('div')
+ box.id='receipt';box.setAttribute('role','status')
+ box.innerHTML=icon('check')+esc(message)
+ $('nav').appendChild(box)
+ play(box,[{opacity:0,transform:'translateY(12px) scale(.95)'},{opacity:1,transform:'none'}],250)
+ play(box.querySelector('path'),[{strokeDasharray:'28',strokeDashoffset:'28'},{strokeDasharray:'28',strokeDashoffset:'0'}],340,100)
+ play(box,[{opacity:1},{opacity:0,transform:'translateY(6px)'}],180,1420)
+ setTimeout(()=>box.remove(),1600)
+}
+function changeView(oldView,oldMonth,oldDay){
+ if(!moves())return
+ if(view!==oldView){
+  const distance=(oldView-view)*33
+  play($('nav [aria-current]'),[{transform:'translateX('+distance+'px)',opacity:.55},{transform:'none',opacity:1}],260)
+  play(main,[{transform:'translateX('+(-distance*.58)+'px)',opacity:.45},{transform:'none',opacity:1}],270)
+  if(view===0)sweep()
+ }else if(view===1&&month!==oldMonth){
+  const sign=month>oldMonth?1:-1
+  play($('.grid'),[{transform:'translateX('+sign*44+'px)',opacity:.24},{transform:'none',opacity:1}],310)
+  play($('.month h2'),[{transform:'translateX('+sign*18+'px)',opacity:.38},{transform:'none',opacity:1}],250)
+ }else if(view===1&&selected!==oldDay){
+  play($('.grid [aria-pressed=true]'),[{transform:'scale(.83)'},{transform:'scale(1.06)'},{transform:'none'}],270)
+  play($('.group.row'),[{transform:'translateY(6px)',opacity:.46},{transform:'none',opacity:1}],235)
+ }
+}
+motionQuery.addEventListener('change',()=>{if(!moves())document.getAnimations().forEach(a=>a.cancel())})
+const localDay=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000}
+let today=native?localDay():Date.UTC(2026,4,27)/86400000
+const date=n=>new Date(n*86400000),iso=n=>date(n).toISOString().slice(0,10),day=s=>Date.parse(s)/86400000
+const clock=()=>native?new Date().toTimeString().slice(0,5):'12:00'
+// Calendar grids reuse four locale formatters rather than building one per cell.
+const formats=new Map()
+function fmt(n,options={day:'numeric',month:'long',...(date(n).getUTCFullYear()!==date(today).getUTCFullYear()?{year:'numeric'}:{})}){
+ const key=JSON.stringify(options)
+ if(!formats.has(key))formats.set(key,new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',...options}))
+ return formats.get(key).format(date(n))
+}
+const button=(action,title,cls='link',extra='')=>'<button type="button" class="'+cls+'" data-do="'+action+'" '+extra+'>'+title+'</button>'
+const field=(label,name,value,type='number',attr='')=>'<label class="line row">'+label+'<input name="'+name+'" type="'+type+'" '+(type==='checkbox'?(value?'checked':''):'required value="'+esc(value)+'"')+' '+attr+'></label>'
+const labels=['Em uso','Retirada hoje','Retirada em atraso','Na pausa','Inserção hoje','Inserção em atraso','Configuração inicial'],symbols=['today','clock','alert','pause','plus','alert','prefs']
+let state,scene,view=0,selected=today,month=0,undo
+function reset(i){
+ scene=i;view=month=0;selected=today;undo=null
+ state={cycles:[],wear:21,pause:7,every:1,count:3,low:1,inventory:true,standard:true,inTime:'20:00',outTime:'20:00',preview:true,repeat:false,enabled:true,diary:{}}
+ if(i<6){
+  const start=today-[8,21,23,24,28,30][i]
+  state.cycles.push({start,at:'20:00',wear:21,out:i>=3?start+21:null,outAt:'20:00',pause:7,standard:true,position:1})
+  state.diary[today-1]={mood:['Calma']}
+ }
+ render()
+}
+const current=()=>state.cycles.at(-1)
+const due=c=>c.planned??(c.out===null?c.start+c.wear:c.out+c.pause)
+const dueTime=c=>c.plannedAt??(c.standard?(c.out===null?c.at:c.outAt):(c.out===null?state.outTime:state.inTime))
+const minute=t=>+t.slice(0,2)*60 + +t.slice(3,5)
+const diff=(n,t,start,at)=>(n-start)*1440+minute(t)-minute(at)
+const delay=c=>diff(today,clock(),due(c),dueTime(c))
+const late=c=>delay(c)>0
+const leaflet=page=>button('bula'+page,'Bula do NuvaRing® · pág. '+page+icon('right'))
+const tipsLink=button('tips',icon('book')+'Dicas da bula do NuvaRing®'+icon('right'),'tips-link','aria-haspopup="dialog"')
+function openTips(){
+ show('Dicas da bula',`<div class="tips">
+  <section>
+   <h3>Uma pausa de 5 dias?</h3>
+   <p>Para mudar o dia em que o sangramento começa, a bula do NuvaRing® descreve como encurtar a pausa e orienta a nunca prolongá-la para esse fim.</p>
+   <p class="limit">A bula não define uma pausa de 5 dias a cada ciclo como regra. Siga o intervalo combinado com seu profissional de saúde.</p>
+   ${leaflet(14)}
+  </section>
+  <section>
+   <h3>E se eu ainda estiver sangrando?</h3>
+   <p>No esquema de 21 dias de uso e 7 de pausa, a bula mantém a data da próxima inserção mesmo se o sangramento continuar.</p>
+   ${leaflet(12)}
+  </section>
+  <small>O app não avalia a proteção contraceptiva. Os links abrem a bula em PDF e podem precisar de internet.</small>
+ </div>`,null,null,'Fechar')
+}
+// These comparisons select a leaflet section. They cannot establish protection.
+function intervalNotice(c,previous){
+ if(c.standard&&c.out!=null&&c.start!=null&&diff(c.out,c.outAt,c.start,c.at)>28*1440)
+   return 'Uso registrado acima de 4 semanas. Fale com seu médico antes de inserir outro anel. '+leaflet(15)
+ if(previous?.standard&&c.start!=null&&previous.out!=null&&diff(c.start,c.at,previous.out,previous.outAt)>7*1440)
+   return 'Pausa registrada acima de 7 dias. Confira o item 7 e procure orientação profissional. '+leaflet(14)
+ return ''
+}
+function reviewText(c,n,t){
+ if(!c.standard)return 'Programação personalizada. Confira o intervalo com o profissional que acompanha você.'
+ if(c.planned!=null)return 'A primeira inserção depende do seu histórico. Confira a orientação para início de uso. '+leaflet(12)
+ const out=c.out===null
+ if(out&&diff(n,t,c.start,c.at)>28*1440)
+   return 'Já se passaram mais de 4 semanas desde a inserção registrada. Se o anel ficou inserido por esse período, fale com seu médico antes de colocar outro. '+leaflet(15)
+ if(!out&&diff(n,t,c.out,c.outAt)>7*1440)
+   return 'Já se passaram mais de 7 dias desde a retirada registrada. Confira também se o atraso em relação ao seu horário habitual passou de 3 horas. Se a pausa se prolongou, consulte agora o item 7 da bula e procure orientação profissional. '+leaflet(14)
+ return out?'Retirada fora da previsão. Confira o item 7 da bula. '+leaflet(15):'Confira a pausa e o horário habitual. A bula trata de atrasos acima de 3 horas e de pausas acima de 7 dias. '+leaflet(12)
+}
+const clone=o=>JSON.parse(JSON.stringify(o))
+const saveError='Não foi possível salvar. Confira o espaço no celular e tente de novo.'
+const guidance='<div class="guide"><strong>Orientação clínica em revisão</strong><p>O app registra datas e horários. Ele não avalia a proteção contraceptiva.</p>'+leaflet(12)+'</div>'
+function alerts(){
+ const c=current(),alarms=[]
+ if(!state.enabled||!c)return alarms
+ const local=iso(due(c))+'T'+dueTime(c)
+ const text=state.message||'Você tem um registro pendente. Abra o app.'
+ if(state.preview)alarms.push({local,offset:-1440,text:'Há um lembrete previsto para amanhã.'})
+ for(let offset=0;offset<=(state.repeat?180:0);offset+=30){
+  if(!c.snooze||Date.parse(local)+offset*60000>Date.parse(c.snooze))alarms.push({local,offset,text})
+ }
+ if(c.snooze)alarms.push({local:c.snooze,offset:0,text})
+ for(const [n,d] of Object.entries(state.diary))if(d.appt&&d.time&&d.notify)alarms.push({local:iso(+n)+'T'+d.time,offset:0,text:'Há um compromisso na sua agenda.'})
+ return alarms
+}
+function widgetData(){
+ const c=current()
+ if(!c)return null
+ return {local:iso(due(c))+'T'+dueTime(c),away:!!c.away,pause:c.out!==null,
+  remove:c.out===null&&c.planned==null,span:c.planned!=null?0:c.out===null?c.wear:c.pause}
+}
+function persist(){
+ return !native||Device.save(JSON.stringify({state,undo,alarms:alerts(),widget:widgetData()}))
+}
+function commit(old){
+ const previous=undo;undo=old.cycles.length?old:null
+ if(persist())return true
+ state=old;undo=previous;return false
+}
+function deviceStatus(){
+ if(!native)return ''
+ if(!state.enabled)return '<p class="muted">Lembretes desligados nos ajustes.</p>'
+ if(!Device.enabled())return '<div class="banner warning">Notificações desativadas.'+button('permission','Ativar notificações')+'</div>'
+ if(!Device.healthy())return '<div class="banner warning">Falha ao programar os lembretes. Reabra o app e confira os ajustes.</div>'
+ if(!Device.precise())return '<div class="banner">O Android pode atrasar os avisos.'+button('precision','Permitir alarmes exatos')+'</div>'
+ return '<p class="muted">Notificações e alarmes exatos permitidos.</p>'
+}
+function wearFields(s){
+ return '<label class="group">Programação<select name="mode"><option value="standard">NuvaRing® · 21 dias e 7 de pausa</option><option value="custom" '+(!s.standard?'selected':'')+'>Personalizada conforme prescrição</option></select></label><div class="custom" '+(s.standard?'hidden':'')+'>'+field('Dias de uso','wear',s.wear,'number','min="1" max="90"')+field('Dias de pausa','pause',s.pause,'number','min="0" max="30"')+field('Pausa a cada quantos anéis?','every',s.every,'number','min="1" max="6"')+'<small>Use apenas o esquema definido com seu profissional de saúde.</small></div>'+tipsLink
+}
+function schedule(f){
+ const standard=f.get('mode')==='standard'
+ return {standard,wear:standard?21:+f.get('wear'),pause:standard?7:+f.get('pause'),every:standard?1:+f.get('every')}
+}
+function newCycle(start,at,position=1){
+ const {standard,wear,pause,every}=state
+ return {start,at,standard,wear,position,out:null,pause:position>=every?pause:0}
+}
+function setup(){
+ $('nav').hidden=true
+ main.innerHTML='<div class="welcome">'+mascot+'<div><h1 class="brand">Cadê Meu Anel?</h1><p>Feito com amor pra você. <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21 3 12C-4 3 7-1 12 6 17-1 28 3 21 12Z"/></svg></p></div></div><h2>Vamos configurar seu ciclo</h2><p>Seus registros ficam só neste celular. Confira a programação com sua prescrição.</p><form id="setup"><label class="group">Como você está hoje?<select name="phase"><option value="in">Já inseri o anel</option><option value="break">Estou na pausa</option><option value="plan">Vou inserir o primeiro anel</option></select></label>'+field('<span id="dateLabel">Inserção</span>','date',iso(today),'date','max="'+iso(today)+'"')+field('Horário','time',clock(),'time')+wearFields(state)+field('Anéis de reserva','count',3,'number','min="0" max="99"')+field('Avisar quando restar','low',1,'number','min="0" max="99"')+field('Ativar lembretes','enabled',true,'checkbox')+'<button class="action">Revisar datas</button></form>'+guidance
+}
+main.addEventListener('change',e=>{
+ const f=e.target.form
+ if(e.target.name==='phase'){
+ const plan=e.target.value==='plan'
+ $('#dateLabel').textContent=plan?'Data prevista':e.target.value==='in'?'Inserção':'Retirada'
+ f.elements.date.max=plan?'':iso(today);f.elements.date.min=plan?iso(today):''
+ f.elements.date.value=iso(today)
+ }
+ if(e.target.name==='mode'){
+ const custom=e.target.value==='custom'
+ for(const el of f.querySelectorAll('.custom')){el.hidden=!custom;for(const input of el.querySelectorAll('input'))input.disabled=!custom}
+ }
+})
+function begin(f){
+ const s=schedule(f),phase=f.get('phase'),n=day(f.get('date')),at=f.get('time')
+ if(phase==='in'&&n===today&&at>clock())return show('Confira o horário','<p>Para uma inserção futura, selecione “Vou inserir o primeiro anel”.</p>')
+ if(phase==='break'&&n===today&&at>clock())return show('Confira o horário','<p>A retirada ainda não aconteceu.</p>')
+ const next=phase==='in'?n+s.wear:phase==='break'?n+s.pause:n
+ show('Confira as datas','<p>'+(phase==='in'?'Inserção informada':phase==='break'?'Retirada informada':'Primeira inserção prevista')+' em '+fmt(n)+' às '+at+'.</p><div class="banner">'+(phase==='in'?'Retirada':'Inserção')+' prevista para '+fmt(next)+' às '+at+'.</div><p>'+s.wear+' dias de uso · '+s.pause+' dias de pausa a cada '+s.every+(s.every===1?' ciclo':' ciclos')+'. Estoque de '+f.get('count')+'.</p><p>Confirme os horários em caso de viagem. O app acompanha o fuso do celular.</p>','Salvar e começar',()=>{
+  Object.assign(state,s,{inTime:at,outTime:at,count:+f.get('count'),low:+f.get('low'),enabled:f.has('enabled')})
+  const c=newCycle(n,at)
+  if(phase==='break')Object.assign(c,{start:null,out:n,outAt:at,pause:s.pause})
+  if(phase==='plan')Object.assign(c,{start:null,planned:n,plannedAt:at})
+  state.cycles=[c]
+ })
+}
+const scenes=()=>labels.map((name,i)=>button('scene'+i,icon(symbols[i])+name,'','aria-pressed="'+(i===scene)+'"')).join('')
+function render(){
+ const intro=!main.firstElementChild
+ const oldView=Number(main.dataset.view??view),oldMonth=Number(main.dataset.month??month),oldDay=Number(main.dataset.selected??selected)
+ $('#receipt')?.remove()
+ Object.assign(main.dataset,{view,month,selected})
+ if(!native)$('aside').innerHTML='<h1>Cadê Meu Anel?</h1><p>Explore o ciclo com datas fictícias. Escolha um cenário para começar de novo.</p>'+scenes()+'<small>Protótipo interativo · 27 de maio de 2026<br>Os dados ficam só nesta sessão. Nenhum alerta será enviado.</small>'
+ if(!native)$('#scenes').innerHTML=icon('prefs')+'Demonstração · Trocar cenário'
+ if(!current()){$('nav').innerHTML='';setup();glance();return}
+ $('nav').hidden=false
+ if(!$('nav button')||view!==oldView)$('nav').innerHTML=['Hoje','Calendário','Ajustes'].map((x,i)=>button('tab'+i,icon(['today','cal','prefs'][i])+x,'',i===view?'aria-current="page"':'')).join('')
+ main.innerHTML=[home,calendar,settings][view]()
+ main.scrollTop=0
+ if(intro){sweep();glance()}else changeView(oldView,oldMonth,oldDay)
+}
+const tools=()=>'<div class="tools">'+['Humor','Fluxo','Nota','Consulta'].map((x,i)=>button('diary'+i,icon(['mood','drop','note','cal'][i])+x,'')).join('')+'</div>'
+function entries(n){
+ let d=state.diary[n]||{}
+ return [d.mood?.join(', '),d.flow,d.note,d.appt?d.time+' · '+d.appt:'',d.event].map((v,i)=>v?'<div class="entry">'+icon(['mood','drop','note','cal','clock'][i])+esc(v)+'</div>':'').join('')
+}
+function dial(c){
+ if(c.away)return '<div class="banner warning">Saída registrada. Retorno ou troca ainda sem confirmação. A previsão original foi mantida.</div>'
+ if(c.planned!=null)return '<div class="banner">Primeira inserção ainda não confirmada.</div>'
+ if(c.pause===0&&c.out!==null)return '<div class="banner">Sem pausa. A nova inserção precisa de confirmação.</div>'
+ const pause=c.out!==null, total=pause?c.pause:c.wear, elapsed=today-(c.out??c.start),left=due(c)-today
+ const accent=pause?'#68872f':'#14814f',pale=pause?'#e5edc5':'#d4ead8'
+ let lines=''
+ for(let i=0;i<total;i++)lines+='<path transform="rotate('+360*i/total+' 140 140)" d="M140 15v17" stroke="'+(i<elapsed?accent:pale)+'" stroke-width="'+Math.min(12,510/total)+'" stroke-linecap="round"/>'
+ return '<div class="dial"><svg viewBox="0 0 280 280" aria-hidden="true">'+lines+'<circle cx="140" cy="140" r="94" fill="none" stroke="'+pale+'"/></svg><div><span style="color:'+accent+'">'+(pause?'Pausa':'Anel em uso')+'</span><b>'+(left===0?'Hoje':Math.abs(left))+'</b>'+(left===0?'Ação pendente':(Math.abs(left)===1?'dia':'dias')+(left<0?' de atraso':left===1?' restante':' restantes'))+'<div class="muted">'+Math.min(elapsed,total)+' de '+total+' dias</div></div></div>'
+}
+function home(){
+ const c=current(),out=c.out===null&&c.planned==null,n=due(c),pending=late(c)
+ const notice=intervalNotice(c,state.cycles.at(-2))
+ const risk=pending||c.review||c.notice||notice||c.planned!=null
+ const title=out?'Retirada':'Inserção',now=delay(c)===0
+ return '<div class="row"><h1 class="today-title">'+mascot+'Hoje</h1>'+button('edit',icon('edit')+'Editar ciclo')+'</div><p class="date">'+fmt(today,{weekday:'long',day:'numeric',month:'long'})+'</p>'+dial(c)+
+ '<div class="row event"><div><h2>'+title+(pending?' pendente':now?' agora':' prevista')+'</h2><p>'+fmt(n)+' às '+dueTime(c)+'</p></div>'+icon('clock')+'</div>'+
+ button('record',icon('check')+(out?'Registrar retirada':'Registrar inserção'),'action')+
+ (out?'<div class="row">'+button('incident',c.away?'Registrar retorno':'O anel saiu')+button('replace','Registrar troca')+'</div>':'')+
+ (pending||now?button('snooze',c.snooze?'Reagendar aviso em 30 min':'Lembrar em 30 min','link full'):'')+
+ '<div class="row line"><span class="muted">'+(c.customPause||!c.standard?'Personalizado · ':'')+(c.planned!=null?'Início pendente':(out?'Inserção em ':'Retirada em ')+fmt(c.out??c.start))+'</span>'+(undo?button('undo',icon('undo')+'Desfazer'):button('tab1','Ver ciclo'+icon('right')))+'</div>'+
+ (state.inventory&&state.count<=state.low?'<div class="banner">Estoque baixo · '+state.count+' em estoque</div>':'')+
+ (risk?'<div class="banner warning">'+(pending||c.planned!=null?reviewText(c,today,clock()):'')+
+ notice+(c.notice?'<div>'+esc(c.notice)+(c.noticePage?leaflet(c.noticePage):'')+'</div>':pending||notice||c.planned!=null?'':'Confira as datas registradas e sua prescrição.')+'</div>'+guidance:'')+
+ (c.out!==null?tipsLink:'')+
+ '<h2 class="group">Diário de hoje</h2>'+tools()+entries(today)+'<div id="permissions">'+deviceStatus()+'</div>'+(risk?'':guidance)+(c.out===null?tipsLink:'')
+}
+function projected(n){
+ const c=current()
+ if(late(c))return null
+ let start=c.planned??((c.out??due(c))+c.pause)
+ if(n<start)return null
+ let pos=c.planned!=null||c.pause>0||c.position>=state.every?1:c.position+1
+ const group=state.wear*state.every+state.pause
+ if(n-start>group*2)start+=Math.floor((n-start)/group-1)*group
+ while(start<=n){
+  const next=newCycle(start,state.inTime,pos)
+  if(n<due(next)+next.pause)return next
+  start=due(next)+next.pause;pos=pos>=state.every?1:pos+1
+ }
+}
+function calendar(){
+ const year=date(today).getUTCFullYear(),m=date(today).getUTCMonth()+month,base=Date.UTC(year,m,1),start=base/86400000,end=Date.UTC(year,m+1,1)/86400000
+ let cells='<div></div>'.repeat(new Date(base).getUTCDay()),events=[]
+ for(let n=start;n<end;n++){
+ const forecast=projected(n),c=forecast||state.cycles.findLast(c=>c.planned==null&&n>=(c.start??c.out)),out=c&&(c.out??due(c))
+ let phase=!c||(c===current()&&late(c)&&n>=due(c))?'':n<out?'wear':n<out+c.pause?'pause':''
+ let note=!!entries(n)
+ cells+=button('day'+n,date(n).getUTCDate(),phase+(phase&&(forecast||n>today||n===due(c))?' forecast':'')+(note?' mark':''),'aria-pressed="'+(n===selected)+'" aria-label="'+fmt(n)+(note?', com registro':'')+'"')
+ }
+ for(const [i,c] of state.cycles.entries()){
+ if(c.start===selected)events.push(button('edit'+i,'Inserção registrada'+icon('edit')))
+ if(c.planned==null&&(c.out??due(c))===selected)events.push(button('edit'+i,(c.out===null?'Retirada '+(late(c)?'pendente':'prevista')+' às '+dueTime(c):'Retirada registrada')+icon('edit')))
+
+ }
+ const active=current()
+ if((active.out!==null||active.planned!=null)&&due(active)===selected)events.push(button('edit','Inserção '+(late(active)?'pendente':'prevista')+' às '+dueTime(active)+icon('edit')))
+ const future=projected(selected)
+ if(future?.start===selected&&selected!==due(active))events.push('<p>Inserção prevista</p>')
+ if(future&&due(future)===selected)events.push('<p>Retirada prevista</p>')
+ return '<div class="row"><h1>Calendário</h1>'+button('now','Hoje')+'</div><div class="row month">'+button('prev',icon('left'),'','aria-label="Mês anterior"')+'<h2>'+fmt(start,{month:'long',year:'numeric'})+'</h2>'+button('next',icon('right'),'','aria-label="Próximo mês"')+'</div><div class="grid">'+[...'DSTQQSS'].map(s=>'<span class="muted">'+s+'</span>').join('')+cells+'</div><div class="keys"><span>Em uso</span><span>Pausa</span>• Diário</div><small>Tracejado indica previsão.</small><div class="group row"><h2>'+fmt(selected)+'</h2>'+button('history','Histórico')+'</div>'+events.join('')+(entries(selected)||'<p class="muted">Diário sem registros.</p>')+tools()
+}
+function settings(){
+ return '<h1>Ajustes</h1><form id="prefs">'+wearFields(state)+'<h2 class="group">Lembretes</h2>'+field('Ativar lembretes','enabled',state.enabled,'checkbox')+
+ '<div class="custom" '+(state.standard?'hidden':'')+'>'+field('Inserção','inTime',state.inTime,'time')+field('Retirada','outTime',state.outTime,'time')+'</div>'+
+ '<p class="muted">No modo NuvaRing®, o lembrete segue o horário registrado. O app usa o fuso local do celular.</p>'+
+ field('Avisar 24 horas antes','preview',state.preview,'checkbox')+field('Repetir a cada 30 min por até 3 h','repeat',state.repeat,'checkbox')+
+ '<label>Mensagem discreta<textarea name="message" maxlength="100" rows="2" placeholder="Você tem um registro pendente. Abra o app.">'+esc(state.message)+'</textarea></label><div id="permissions">'+deviceStatus()+'</div>'+
+ (native?'<h2 class="group">Tela inicial</h2><p class="muted">O widget mostra a contagem. Ao ampliar, a ação e o horário ficam visíveis na tela inicial.</p>'+button('pin',icon('plus')+'Adicionar widget'):'')+
+ '<h2 class="group">Estoque</h2>'+field('Aviso de estoque baixo','inventory',state.inventory,'checkbox')+field('Anéis disponíveis','count',state.count,'number','min="0" max="99"')+field('Avisar quando restarem','low',state.low,'number','min="0" max="99"')+
+ '<button class="action">Salvar ajustes</button><p class="muted group">'+(native?'Sem conta e sem cópia na nuvem. Desinstalar o app apaga os dados locais.':'Dados de demonstração. Nenhum alerta será enviado.')+'</p></form>'+guidance
+}
+function show(title,body,submit,action,closeLabel='Cancelar'){
+ if(modal.open)modal.close()
+ modal.innerHTML='<div class="row"><h2 id="heading">'+title+'</h2>'+button('close',closeLabel)+'</div><form>'+body+'<p role="alert" style="color:#912238"></p>'+(submit?'<button class="action">'+submit+'</button>':'')+'</form>'
+ const form=modal.querySelector('form')
+ form.onsubmit=e=>{
+  e.preventDefault()
+  if(!action||!modal.open||form!==modal.querySelector('form'))return
+  const old=clone(state),error=action(new FormData(form))
+  if(error||!commit(old)){modal.querySelector('[role=alert]').textContent=error||saveError;return}
+  const ask=native&&(!old.cycles.length||!old.enabled)&&state.enabled&&!Device.enabled()
+
+  modal.close();render()
+  if(!old.cycles.length){sweep();glance()}
+  else if(submit==='Confirmar'){
+   sweep();glance()
+   receipt(title==='Troca imediata'?'Troca registrada':title==='Registrar retirada'?'Retirada registrada':'Inserção registrada')
+  }else if(submit==='Salvar no diário')receipt('Diário atualizado')
+  if(ask)Device.permission()
+ }
+ modal.showModal()
+ modal.scrollTop=0
+ play(modal,[{transform:'translateY(18px) scale(.975)',opacity:.25},{transform:'none',opacity:1}],245)
+ return form
+}
+const pauseField=p=>field('Dias de pausa','pause',p,'number','min="0" max="30"')
+function logEvent(n,text){
+ const d=state.diary[n]??={}
+ d.event=[d.event,text].filter(Boolean).join('\n')
+}
+function record(replace=false){
+ const c=current(),out=c.out===null&&c.planned==null,n=due(c),min=c.out??c.start
+ const form=show(replace?'Troca imediata':out?'Registrar retirada':'Registrar inserção',
+ '<p>Previsão de '+(out?'retirada':'inserção')+' em '+fmt(n)+' às '+dueTime(c)+'. Informe quando aconteceu.</p>'+
+ field('Data real','actual',iso(today),'date',(min==null?'':'min="'+iso(min)+'" ')+'max="'+iso(today)+'"')+
+ field('Horário real','time',clock(),'time')+
+ (out&&!replace?pauseField(c.pause):'<p>Um novo anel será registrado. Saldo previsto de '+Math.max(0,state.count-1)+'.</p>')+
+ '<div class="banner"></div><div id="review" class="warning" hidden></div><small>Se houve atraso, saída do anel ou mudança de esquema, confira a bula e procure orientação profissional. O app não confirma proteção.</small>',
+ 'Confirmar',data=>{
+ const actual=day(data.get('actual')),time=data.get('time')
+ if(actual===today&&time>clock())return 'O horário registrado ainda não chegou.'
+ if(actual===min&&time<(out?c.at:c.outAt))return 'O horário é anterior ao último registro.'
+ const p=replace?0:+data.get('pause')
+ if(c.away&&replace&&diff(actual,time,c.away.n,c.away.t)<0)return 'A troca é anterior à saída registrada.'
+ const review=actual!==n||time!==dueTime(c)||replace||(out&&p!==c.pause)
+ if(out&&p!==c.pause&&!replace)c.customPause=true
+ delete c.snooze
+ if(out){delete c.away;c.out=actual;c.outAt=time;c.pause=p;c.review=review||c.review;c.removalRecorded=new Date().toISOString()}
+ if(!out||replace){
+ const position=replace||c.planned!=null||c.pause>0||c.position>=state.every?1:c.position+1
+ if(c.planned!=null)state.cycles.pop()
+ const next=newCycle(actual,time,position)
+ next.review=review;next.insertionRecorded=new Date().toISOString()
+ state.cycles.push(next);state.count=Math.max(0,state.count-1)
+ }
+ })
+ const update=()=>{
+ const p=replace?0:+form.elements.pause?.value,d=day(form.elements.actual.value),t=form.elements.time.value
+ const next=out&&!replace?d+p:d+state.wear
+ const r=form.querySelector('#review')
+ r.hidden=!t||!Number.isFinite(d)||(!replace&&d===n&&t===dueTime(c)&&(!out||p===c.pause))
+ if(!r.hidden)r.innerHTML=(out&&p!==c.pause&&!replace?'Pausa personalizada. ':'')+(replace?'A troca inicia um novo ciclo. ':'')+(d!==n||t!==dueTime(c)?reviewText(c,d,t):'Confira a sua prescrição.')
+ form.querySelector('.banner').textContent=!Number.isFinite(next)||next<d?'Confira a data e o intervalo.':out&&!replace?(p===0?'Sem pausa. Confirme a nova inserção separadamente. ':'')+'Inserção prevista para '+fmt(next)+' às '+(c.standard?t:state.inTime)+'.':'Retirada prevista para '+fmt(next)+' às '+(state.standard?t:state.outTime)+'.'
+ }
+ form.oninput=update;update()
+}
+function incident(){
+ const c=current(),pending=c.away
+ const form=show(pending?'Retorno do mesmo anel':'O anel saiu',
+ '<p>'+(pending?'Registre apenas se recolocou o mesmo anel.':'Anote quando percebeu a saída. Para um anel novo, use “Registrar troca”.')+'</p>'+
+ field('Data','date',iso(today),'date','min="'+iso(pending?.n??c.start)+'" max="'+iso(today)+'"')+
+ field(pending?'Horário do retorno':'Quando percebeu','time',clock(),'time')+
+ (pending?'':'<label>Situação<select name="result"><option value="out">Ainda está fora</option><option value="back">Já recoloquei o mesmo anel</option></select></label>')+
+ '<label>Duração total fora do corpo<select name="duration"><option>Não sei</option><option>Menos de 3 horas</option><option>3 horas</option><option>Mais de 3 horas</option></select></label><div class="banner warning" id="context"></div>',
+ 'Registrar ocorrência',d=>{
+ const n=day(d.get('date')),t=d.get('time'),back=pending||d.get('result')==='back'
+ if(n===today&&t>clock()||diff(n,t,pending?.n??c.start,pending?.t??c.at)<0)return 'Confira a data e o horário da ocorrência.'
+ const msg=explain()
+ logEvent(n,t+' · '+(pending?'Retorno do mesmo anel':back?'Saída percebida · Mesmo anel recolocado':'Saída percebida · Anel fora')+' · '+d.get('duration'))
+ c.away=back?null:{n,t}
+ c.notice=msg;c.noticePage=c.standard?13:null;c.review=true
+ })
+ function explain(){
+  if(!c.standard)return 'Ocorrência em ciclo personalizado. Procure orientação profissional.'
+  const age=diff(pending?.n??day(form.elements.date.value),pending?.t??form.elements.time.value,c.start,c.at)
+  const week=Math.floor(age/(7*1440))+1
+  const when=week>=1&&week<=3?'Saída percebida na '+week+'ª semana. ':'Confira a semana de uso. '
+  const idx=form.elements.duration.selectedIndex
+  const detail=idx===0?'Duração desconhecida. Consulte seu médico antes de inserir um novo anel.':
+    idx===2?'Exatamente 3 horas. A bula não esclarece esse limite. Procure orientação profissional.':
+    idx===3&&week===3?'Mais de 3 horas. A bula diferencia a 3ª semana e considera o uso contínuo nos 7 dias anteriores. Confira agora.':
+    idx===3?'Mais de 3 horas. Confira agora a orientação para a semana em que o anel saiu.':
+    'Menos de 3 horas informadas. Confira a orientação para saída temporária.'
+  return when+detail
+ }
+ form.oninput=()=>{$('#context').innerHTML=esc(explain())+(c.standard?leaflet(13):'')}
+ form.oninput()
+}
+function edit(i){
+ const c=state.cycles[i],prev=state.cycles[i-1],next=state.cycles[i+1]
+ if(c.planned!=null)return show('Primeira inserção',field('Data prevista','planned',iso(c.planned),'date')+field('Horário','at',c.plannedAt,'time'),'Salvar previsão',d=>{
+ c.planned=day(d.get('planned'));c.plannedAt=d.get('at');delete c.snooze
+ })
+ show('Editar ciclo',(c.start===null?'':field('Inserção','start',iso(c.start),'date','max="'+iso(today)+'"')+field('Horário','at',c.at,'time')+field('Dias de uso','wear',c.wear,'number','min="1" max="90"'))+
+ (c.out===null?'':field('Retirada','out',iso(c.out),'date','max="'+iso(today)+'"')+field('Horário','outAt',c.outAt,'time'))+
+ pauseField(c.pause)+'<p>Alterações valem só para este ciclo. O diário e as datas já registradas em outros ciclos não mudam.</p><div class="banner"></div>','Salvar ciclo',d=>{
+ const start=d.has('start')?day(d.get('start')):null,out=d.has('out')?day(d.get('out')):null,at=d.get('at'),outAt=d.get('outAt')
+ if(c.away&&diff(c.away.n,c.away.t,start,at)<0)return 'A inserção deve preceder a saída registrada.'
+ if((start===today&&at>clock())||(out===today&&outAt>clock()))return 'O horário registrado ainda não chegou.'
+ if((out!==null&&start!==null&&(out<start||out===start&&outAt<at))||(prev&&(start<prev.out||start===prev.out&&at<prev.outAt))||(next&&(out>next.start||out===next.start&&outAt>next.at)))return 'Os ciclos não podem se sobrepor. Confira as datas e os horários.'
+ const wear=+d.get('wear')||c.wear,pause=+d.get('pause')
+ Object.assign(c,{start,out,at,outAt,wear,pause,customPause:pause!==7,standard:state.standard&&wear===21,review:true})
+ delete c.snooze
+ })
+ const f=modal.querySelector('form')
+ f.oninput=()=>{
+ const d=new FormData(f),n=c.out===null?day(d.get('start'))+Number(d.get('wear')):day(d.get('out'))+Number(d.get('pause'))
+ const standard=state.standard&&+(d.get('wear')||c.wear)===21
+ const at=standard?d.get(c.out===null?'at':'outAt'):c.out===null?state.outTime:state.inTime
+ f.querySelector('.banner').textContent=next?'O ciclo seguinte começa em '+fmt(next.start)+'.':!Number.isFinite(n)?'Confira as datas.':(c.out===null?'Retirada':'Inserção')+' prevista para '+fmt(n)+' às '+at+'. '+(!standard||+d.get('pause')!==7?'Esquema personalizado. Confira a prescrição.':'')
+ }
+ f.oninput()
+}
+function diary(i){
+ const n=view===1?selected:today,d=state.diary[n]||{},key=['mood','flow','note','appt'][i]
+ const choices=i===0?['Calma','Feliz','Ansiosa','Cansada','Triste','Irritada','Com cólica','Com dor de cabeça','Disposta','Estressada','Enjoada','Sonolenta','Agitada','Preocupada','Com fome','Sem apetite','Com dor nas costas','Com inchaço','Sensível','Animada','Relaxada','Com insônia','Com tontura','Com acne','Com dor nos seios','Com dor abdominal']:['Sem registro','Escape','Leve','Moderado','Intenso']
+ const content=i<2?'<div class="chips">'+choices.map(v=>'<label><input type="'+(i?'radio':'checkbox')+'" name="value" value="'+v+'" '+((i?(d.flow||'Sem registro')===v:d.mood?.includes(v))?'checked':'')+'>'+v+'</label>').join('')+'</div>':'<label>'+(i===2?'Nota do dia':'Nome da consulta')+'<textarea rows="3" name="value" maxlength="500">'+esc(d[key])+'</textarea></label>'+(i===3?field('Horário','time',d.time||'10:00','time')+field('Lembrar no horário','notify',d.notify??true,'checkbox'):'')
+ show(['Humor','Fluxo','Nota','Consulta'][i],'<p>'+fmt(n)+'</p>'+content,'Salvar no diário',data=>{
+ let v=i===0?data.getAll('value'):data.get('value')?.trim()
+ d[key]=i===1&&v==='Sem registro'?'':v
+ if(i===3){d.time=data.get('time');d.notify=data.has('notify')}
+ state.diary[n]=d
+ })
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('.mascot')){glance();return}
+ const a=e.target.closest('[data-do]')?.dataset.do;if(!a)return
+ if(a==='close')return modal.close()
+ if(a==='tips')return openTips()
+ if(a==='scenes')return show('Demonstração','<p>Trocar de cenário reinicia os dados fictícios. Os lembretes são simulados.</p>'+scenes())
+ if(a.startsWith('scene')){modal.close();return reset(+a.slice(5))}
+ if(a.startsWith('bula')){
+ const page=Number(a.slice(4))||12
+ if(native)Device.leaflet(page)
+ else window.open('https://www.organon.com/brazil/wp-content/uploads/sites/33/2023/06/nuvaring_bula_paciente.pdf#page='+page,'_blank','noopener,noreferrer')
+ return
+ }
+ if(a==='pin'&&native)return Device.pinWidget()
+ if(a==='permission')return Device.permission()
+ if(a==='precision')return Device.precision()
+ if(a==='history')return show('Histórico',state.cycles.map((c,i)=>button('edit'+i,(c.planned!=null?'Prevista para '+fmt(c.planned):(c.start==null?'Pausa':fmt(c.start))+' · '+(c.out==null?'em uso':fmt(c.out)))+icon('edit'),'line full')).reverse().join(''))
+ if(a==='record')return record()
+ if(a==='replace')return record(true)
+ if(a==='incident')return incident()
+ if(a==='snooze'){
+ if(!state.enabled||native&&!Device.enabled())return show('Ative os lembretes','<p>Confira a permissão de notificações e os ajustes do app.</p>')
+ const old=clone(state),d=new Date((native?Date.now():Date.parse(iso(today)+'T'+clock()))+1800000)
+ current().snooze=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)
+ if(!commit(old))return show('Falha ao salvar',saveError)
+ render();return show('Aviso adiado','<p>O novo aviso ficou para '+current().snooze.slice(-5)+'. A data do ciclo não mudou.</p>')
+ }
+ if(a.startsWith('diary'))return diary(+a.slice(5))
+ if(a.startsWith('edit'))return edit(a.length>4?+a.slice(4):state.cycles.length-1)
+ if(a==='undo'&&undo){
+ const previous=state;state=undo;undo=null
+ if(!persist()){undo=state;state=previous;return show('Falha ao desfazer',saveError)}
+ }
+ if(a.startsWith('tab')){view=+a.slice(3);selected=today;month=0}
+ if(a.startsWith('day'))selected=+a.slice(3)
+ if(a==='now'){month=0;selected=today}
+ if(a==='next'||a==='prev'){month+=a==='next'?1:-1;selected=Date.UTC(date(today).getUTCFullYear(),date(today).getUTCMonth()+month,1)/86400000}
+ render()
+ if(a==='undo'){sweep();receipt('Alteração desfeita')}
+})
+main.addEventListener('submit',e=>{
+ e.preventDefault();const data=new FormData(e.target)
+ if(e.target.id==='setup')return begin(data)
+ const config=schedule(data),c=current()
+ const changed=Object.keys(config).some(k=>config[k]!==state[k])||(!config.standard&&(data.get('inTime')!==state.inTime||data.get('outTime')!==state.outTime))
+ const save=()=>{
+ Object.assign(state,config)
+ for(const k of ['count','low'])state[k]=+data.get(k)
+ for(const k of ['inTime','outTime'])if(!config.standard)state[k]=data.get(k)
+ for(const k of ['repeat','preview','enabled','inventory'])state[k]=data.has(k)
+ state.message=data.get('message').trim()
+ if(changed){
+ Object.assign(c,{wear:state.wear,pause:c.position>=state.every?state.pause:0,standard:state.standard,customPause:false,review:true})
+ delete c.snooze
+ }
+ view=0
+ }
+ if(changed){
+ const next=c.planned??(c.out===null?c.start+config.wear:c.out+(c.position>=config.every?config.pause:0))
+ const at=c.plannedAt??(config.standard?(c.out===null?c.at:c.outAt):data.get(c.out===null?'outTime':'inTime'))
+ show('Recalcular datas?','<p>A mudança afeta o ciclo atual e os próximos. Substitui ajustes manuais do ciclo atual.</p><div class="banner">Próxima ação em '+fmt(next)+' às '+at+'.</div><p>Confira o novo intervalo com a sua prescrição.</p>','Aplicar mudanças',save)
+ }else{
+ const old=clone(state);save()
+ if(!commit(old))return show('Falha ao salvar',saveError)
+ render()
+ if(native&&!old.enabled&&state.enabled&&!Device.enabled())Device.permission()
+ }
+})
+window.openReminder=widget=>{if(!modal.open&&(view===1||widget&&view===2)){view=0;render()}}
+window.goBack=()=>{
+ if(modal.open){modal.close();return true}
+ if(view){view=0;render();return true}
+ return false
+}
+window.refreshDevice=()=>{
+ if(!native)return
+ systemMotion=Device.motion()
+ if(!state||!current())return
+ if(!modal.open&&today!==localDay()){today=localDay();selected=today;month=0;render()}
+ else if(!modal.open&&view!==2&&due(current())<=today){const y=main.scrollTop;render();main.scrollTop=y}
+ else if($('#permissions'))$('#permissions').innerHTML=deviceStatus()
+}
+if(native){
+ document.body.classList.add('native')
+ const saved=Device.load()
+ if(saved){
+ try{const data=JSON.parse(saved);({state,undo}=data);render();if(!data.widget)persist()}
+ catch{main.textContent='Não foi possível ler os dados. Reabra o app. Seus registros não foram substituídos.'}
+ }else reset(6)
+ setInterval(()=>{if(!document.hidden&&!modal.open&&view!==2&&state&&current()&&
+  (today!==localDay()||due(current())<=today))refreshDevice()},30000)
+}else reset(0)
+</script>
+</body>
+</html>

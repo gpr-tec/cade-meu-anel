@@ -1,0 +1,15 @@
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.madu-signing/
+pass
+.env*
+.DS_Store
+__pycache__/
+preview.png
+local.properties
+android-form.png
