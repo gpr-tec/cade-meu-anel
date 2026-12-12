@@ -57,6 +57,7 @@ try {
   await step("reset(6)",['Feito com amor'],1400)
   await step("submit({date:iso(today-8),time:'09:00'})",['Confira as datas'],1100)
   await step("submit({})",['Retirada prevista'],1650)
+  await step("document.querySelector('.dial').click()",['Retirada prevista'],1440)
   await step("tap('tab1')",['Calendário'],820)
   await step("tap('next')",['Calendário'],680)
   await step("tap('prev')",['Calendário'],800)

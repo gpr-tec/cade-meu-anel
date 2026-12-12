@@ -12,6 +12,7 @@ import java.nio.charset.StandardCharsets;
 
 public final class Main extends Activity {
     private WebView web;
+    private android.widget.FrameLayout frame;
     private boolean ready;
     private final Runnable back = () -> web.evaluateJavascript("window.goBack && goBack()", result -> {
         if (!"true".equals(result)) finish();
@@ -20,7 +21,7 @@ public final class Main extends Activity {
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
         web = new WebView(this);
-        android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
+        frame = new android.widget.FrameLayout(this);
         frame.setBackgroundColor(0xfffbfdf8);
         frame.addView(web);
         web.setBackgroundColor(0xfffbfdf8);
@@ -65,6 +66,22 @@ public final class Main extends Activity {
         @JavascriptInterface public boolean enabled(){return Alerts.enabled(Main.this);}
         @JavascriptInterface public boolean precise(){return Alerts.precise(Main.this);}
         @JavascriptInterface public boolean healthy(){return Alerts.store(Main.this).getBoolean("healthy",true);}
+        @JavascriptInterface public void daily(boolean dark){
+            runOnUiThread(()->{
+                int color=dark?0xff103d31:0xfffafaf1;
+                if(Build.VERSION.SDK_INT>=30){
+                    android.graphics.drawable.GradientDrawable bars=new android.graphics.drawable.GradientDrawable(
+                        android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,new int[]{color,0xfffafaf1});
+                    frame.setBackground(bars);
+                    getWindow().getInsetsController().setSystemBarsAppearance(
+                        dark?0:WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+                } else {
+                    getWindow().setStatusBarColor(color);
+                    getWindow().getDecorView().setSystemUiVisibility(dark?0:View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+                }
+            });
+        }
         @JavascriptInterface public boolean motion(){return android.animation.ValueAnimator.areAnimatorsEnabled();}
         @JavascriptInterface public void pinWidget(){
             runOnUiThread(()->{

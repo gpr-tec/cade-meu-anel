@@ -109,6 +109,94 @@ select{width:100%;margin-top:7px}
 .grid .forecast{outline:1px dashed #7e9980;outline-offset:-3px}
 button.full{width:100%} .entry{white-space:pre-line}
 @media(max-height:760px){.dial{width:194px;margin:4px auto}.dial b{font-size:44px}.dial .muted{font-size:11px}.dial div{font-size:13px}}
+/* The ring is the countdown and the character. Details live behind controls. */
+:root{--paper:#fafaf1;--line:#dfe5d8;--ink:#103b2f;--accent:#115b3e;--tint:#e0f2d5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{overscroll-behavior:contain}
+main.daily,.native main.daily{padding:0;scrollbar-width:none}
+.sky{background:#103d31;color:#fffef1;position:relative;border-radius:0 0 40px 40px;padding:12px 20px clamp(19px,3dvh,32px)}
+.sky .skybar{gap:6px}
+.skybar h1,.brand,main>h1,.month h2,#heading,.journal h2{font-family:Georgia,serif;font-weight:600;letter-spacing:-.035em}
+.skybar h1,.journal h2{font-style:italic}
+.skybar h1{font-size:30px}
+.stamp{font-size:14px;color:#d1e9d6;margin:4px auto 0 6px}
+.skybtn{border-radius:50%;padding:0;width:46px;min-height:46px;color:#f5ffed;background:#225342}
+.skybtn:hover{background:#35674d}
+.skybtn svg{width:20px;height:20px}
+.sky .dial{position:relative;display:grid;place-items:center;margin:0 auto;aspect-ratio:340/300;width:min(100%,clamp(226px,42dvh,384px));cursor:pointer}
+.dial .halo{width:100%;height:100%;overflow:visible}
+.dial .reading{margin-top:4%;text-align:center;color:var(--paper);line-height:1.1}
+.dial .reading span{color:var(--glow);font-weight:550;font-size:clamp(13px,1.8dvh,16px)}
+.dial .reading b{font-family:Georgia,serif;font-size:clamp(53px,min(21vw,10.5dvh),92px);font-weight:600;line-height:1.05;letter-spacing:-.035em}
+.dial .reading b.word{font-size:clamp(36px,min(14vw,7dvh),60px);line-height:1.36}
+.dial .reading em{font-size:clamp(13px,1.9dvh,17px);font-weight:450;font-style:normal}
+.peepers{transform-box:fill-box;transform-origin:center}
+.when{text-align:center}
+.when h2{font-size:15px;color:#c4e4cf;font-weight:500;letter-spacing:0}
+.when p{color:#fffef1;line-height:1.35;font-size:clamp(19px,5.5vw,23px);font-weight:600;letter-spacing:-.025em;margin-top:3px}
+.dashboard{padding:clamp(16px,2.8dvh,30px) 22px 24px}
+.dashboard>.warning:first-child{margin-top:0}
+.primary .action{font-weight:650;font-size:17px;background:#c4f782;color:#0c3929;min-height:55px;border-radius:19px}
+.primary .action:hover{background:#afed68}
+.quiet{width:52px;min-width:52px;height:54px;background:#e4eedc;border-radius:18px}
+.minor{display:flex;justify-content:space-around;align-items:center;margin:4px auto 7px}
+.minor button{font-size:14px}
+.minor:before{content:"";order:1;height:16px;border-left:1px solid #c6d5c3}
+.minor button:last-child{order:2}
+.journal{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;gap:6px}
+.primary+.journal{border-top:none;margin-top:12px}
+.journal h2{font-size:23px}
+.journal .tools{margin:0;gap:6px}
+.journal .tools button{font-size:0;gap:0;min-width:0;padding:0}
+.journal .tools svg{height:46px;width:46px;padding:11px;background:#e3f0dc;color:#104a35}
+.journal .tools button:nth-child(even) svg{background:#f4edce;color:#60541a}
+nav{background:var(--paper);padding:8px 0;gap:4px}
+nav button{font-size:12px;gap:4px;min-width:90px}
+nav button[aria-current=page]{background:#e2f1d9;border-radius:18px}
+.nav button:hover{background:#e2f1d9}
+details{border-bottom:1px solid var(--line)}
+details[open]{padding-bottom:14px}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:62px;font-size:17px;font-weight:550}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);margin:0 7px 4px auto}
+details[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
+summary svg{width:24px;height:24px}
+.more{border:0;margin-top:9px}
+.more summary{color:var(--sub);font-size:14px;min-height:48px}
+main>h1,.month h2,main[data-view="1"] h1{font-family:Georgia,serif;font-style:italic}
+.keys span+span:before{background:#c8ad53}
+main>h1{font-size:36px}
+.welcome{background:#103d31;color:#ffffed;margin:0 0 24px;border-radius:28px;padding:20px 14px;gap:10px}
+.welcome p{color:#d9edcc}.brand{font-size:clamp(21px,6.6vw,30px);color:inherit}
+.welcome .heart{color:#c3fb83}
+#setup .group,#prefs .group{margin-top:17px}
+#prefs #permissions p{font-size:13px;margin-top:-5px;padding-bottom:10px}
+#prefs #permissions{border-bottom:1px solid var(--line)}
+#prefs details:has(+ #permissions){border:0}
+.privacy{color:var(--sub);margin-top:10px;text-align:center;font-size:13px}
+select,input,textarea{border:0;background:#edf1e5;border-radius:14px;padding:12px}
+select{min-height:52px}
+#prefs .tips-link,#setup .tips-link{border-bottom:1px solid var(--line);border-radius:0;margin-top:5px}
+form .action{border-radius:18px}
+.grid{gap:5px 0}
+.grid .wear,.grid .pause{border-radius:0}
+.grid .wear:not(.wear + .wear),.grid .pause:not(.pause + .pause),.grid button:nth-child(7n + 1){border-radius:15px 0 0 15px}
+.grid .wear:not(:has(+ .wear)),.grid .pause:not(:has(+ .pause)),.grid button:nth-child(7n){border-top-right-radius:15px;border-bottom-right-radius:15px}
+.grid button[aria-pressed=true]{border-radius:17px!important;background:#0f4b38;color:white}
+.grid .forecast{outline:none;box-shadow:inset 0 -3px #a8c5a4}
+.grid .forecast.pause{box-shadow:inset 0 -3px #d1c683}
+.grid .pause{background:#f7eec8}
+.grid .forecast[aria-pressed=true]{box-shadow:none}
+.month h2{font-size:24px}
+@media(max-width:360px){
+ .journal .tools svg{width:42px;height:42px;padding:10px}
+ .journal .tools{gap:3px}
+ .sky{padding-inline:12px}
+ .skybar h1{font-size:26px}
+ .dashboard{padding-inline:16px}
+ .stamp{font-size:13px;margin-left:3px}
+ .native main{padding-inline:14px}
+}
 </style>
 <body>
 <aside></aside>
@@ -151,12 +239,22 @@ function glance(){
 function sweep(){
  const dial=$('.dial')
  if(!dial||!moves())return
- const ticks=dial.querySelectorAll('path')
- play(dial.querySelector('svg'),[{transform:'rotate(-13deg) scale(.92)',opacity:.28},{transform:'none',opacity:1}],610)
- if(ticks.length<=30)ticks.forEach((tick,i)=>{
-  play(tick,[{opacity:0},{opacity:1}],180,Math.round(480*i/ticks.length))
- })
- play(dial.querySelector('b'),[{transform:'translateY(7px) scale(.9)',opacity:.5},{transform:'translateY(-1px) scale(1.035)',offset:.64},{transform:'none',opacity:1}],435,35)
+ dial.getAnimations({subtree:true}).forEach(a=>a.cancel())
+ const halo=dial.querySelector('.halo')
+ play(halo,[{transform:'scale(.78) rotate(-22deg)',opacity:.45},{transform:'scale(1.04) rotate(3deg)',offset:.6},{transform:'none',opacity:1}],680,0,'cubic-bezier(.2,.76,.22,1)')
+ for(const arc of dial.querySelectorAll('[pathLength]')){
+  play(arc,[{strokeDasharray:'0 101'},{strokeDasharray:arc.getAttribute('stroke-dasharray')}],900,110)
+ }
+ play(dial.querySelector('.reading'),[{transform:'translateY(12px) scale(.86)',opacity:.35},{transform:'translateY(-3px) scale(1.035)',offset:.64},{transform:'none',opacity:1}],510)
+ peek()
+}
+function peek(){
+ const dial=$('.dial')
+ if(!dial||!moves())return
+ play(dial.querySelector('.pupils'),[{transform:'translate(0)'},{transform:'translate(-10px,1px)',offset:.24},{transform:'translate(-10px,1px)',offset:.5},{transform:'translate(-5px,5px)',offset:.72},{transform:'translate(0)'}],1350,110,'ease-in-out')
+ play(dial.querySelector('.peepers'),[{transform:'scaleY(1)'},{transform:'scaleY(.06)'},{transform:'scaleY(1)'}],150,865,'ease-in-out')
+ play(dial.querySelector('.bob'),[{transform:'translateY(0)'},{transform:'translateY(-9px)',offset:.38},{transform:'translateY(1px)',offset:.75},{transform:'translateY(0)'}],640,100,'ease-in-out')
+ dial.querySelectorAll('.stars use').forEach((star,i)=>play(star,[{opacity:0},{opacity:1,offset:.42},{opacity:.3,offset:.7},{opacity:1}],740,i*118))
 }
 function receipt(message){
  const box=document.createElement('div')
@@ -223,16 +321,16 @@ function openTips(){
  show('Dicas da bula',`<div class="tips">
   <section>
    <h3>Uma pausa de 5 dias?</h3>
-   <p>Para mudar o dia em que o sangramento começa, a bula do NuvaRing® descreve como encurtar a pausa e orienta a nunca prolongá-la para esse fim.</p>
-   <p class="limit">A bula não define uma pausa de 5 dias a cada ciclo como regra. Siga o intervalo combinado com seu profissional de saúde.</p>
+   <p>Para mudar o dia do sangramento, a bula permite encurtar a pausa. Nunca a prolongue para esse fim.</p>
+   <p class="limit">A bula não define uma pausa de 5 dias a cada ciclo. Siga sua prescrição.</p>
    ${leaflet(14)}
   </section>
   <section>
    <h3>E se eu ainda estiver sangrando?</h3>
-   <p>No esquema de 21 dias de uso e 7 de pausa, a bula mantém a data da próxima inserção mesmo se o sangramento continuar.</p>
+   <p>No esquema de 21 dias de uso e 7 de pausa, a data da inserção se mantém mesmo com sangramento.</p>
    ${leaflet(12)}
   </section>
-  <small>O app não avalia a proteção contraceptiva. Os links abrem a bula em PDF e podem precisar de internet.</small>
+  <small>O app não avalia a proteção contraceptiva. Os links abrem o PDF online.</small>
  </div>`,null,null,'Fechar')
 }
 // These comparisons select a leaflet section. They cannot establish protection.
@@ -250,12 +348,12 @@ function reviewText(c,n,t){
  if(out&&diff(n,t,c.start,c.at)>28*1440)
    return 'Já se passaram mais de 4 semanas desde a inserção registrada. Se o anel ficou inserido por esse período, fale com seu médico antes de colocar outro. '+leaflet(15)
  if(!out&&diff(n,t,c.out,c.outAt)>7*1440)
-   return 'Já se passaram mais de 7 dias desde a retirada registrada. Confira também se o atraso em relação ao seu horário habitual passou de 3 horas. Se a pausa se prolongou, consulte agora o item 7 da bula e procure orientação profissional. '+leaflet(14)
+   return 'Retirada há mais de 7 dias. Se a pausa se prolongou, consulte agora o item 7 e procure orientação profissional. Confira também atrasos acima de 3 horas do horário habitual. '+leaflet(14)
  return out?'Retirada fora da previsão. Confira o item 7 da bula. '+leaflet(15):'Confira a pausa e o horário habitual. A bula trata de atrasos acima de 3 horas e de pausas acima de 7 dias. '+leaflet(12)
 }
 const clone=o=>JSON.parse(JSON.stringify(o))
 const saveError='Não foi possível salvar. Confira o espaço no celular e tente de novo.'
-const guidance='<div class="guide"><strong>Orientação clínica em revisão</strong><p>O app registra datas e horários. Ele não avalia a proteção contraceptiva.</p>'+leaflet(12)+'</div>'
+const guidance='<div class="guide"><strong>Orientação clínica em revisão</strong><p>O app não avalia a proteção contraceptiva.</p>'+leaflet(12)+'</div>'
 function alerts(){
  const c=current(),alarms=[]
  if(!state.enabled||!c)return alarms
@@ -289,7 +387,7 @@ function deviceStatus(){
  if(!Device.enabled())return '<div class="banner warning">Notificações desativadas.'+button('permission','Ativar notificações')+'</div>'
  if(!Device.healthy())return '<div class="banner warning">Falha ao programar os lembretes. Reabra o app e confira os ajustes.</div>'
  if(!Device.precise())return '<div class="banner">O Android pode atrasar os avisos.'+button('precision','Permitir alarmes exatos')+'</div>'
- return '<p class="muted">Notificações e alarmes exatos permitidos.</p>'
+ return view===2?'<p class="muted">Alarmes exatos permitidos.</p>':''
 }
 function wearFields(s){
  return '<label class="group">Programação<select name="mode"><option value="standard">NuvaRing® · 21 dias e 7 de pausa</option><option value="custom" '+(!s.standard?'selected':'')+'>Personalizada conforme prescrição</option></select></label><div class="custom" '+(s.standard?'hidden':'')+'>'+field('Dias de uso','wear',s.wear,'number','min="1" max="90"')+field('Dias de pausa','pause',s.pause,'number','min="0" max="30"')+field('Pausa a cada quantos anéis?','every',s.every,'number','min="1" max="6"')+'<small>Use apenas o esquema definido com seu profissional de saúde.</small></div>'+tipsLink
@@ -304,8 +402,12 @@ function newCycle(start,at,position=1){
 }
 function setup(){
  $('nav').hidden=true
- main.innerHTML='<div class="welcome">'+mascot+'<div><h1 class="brand">Cadê Meu Anel?</h1><p>Feito com amor pra você. <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21 3 12C-4 3 7-1 12 6 17-1 28 3 21 12Z"/></svg></p></div></div><h2>Vamos configurar seu ciclo</h2><p>Seus registros ficam só neste celular. Confira a programação com sua prescrição.</p><form id="setup"><label class="group">Como você está hoje?<select name="phase"><option value="in">Já inseri o anel</option><option value="break">Estou na pausa</option><option value="plan">Vou inserir o primeiro anel</option></select></label>'+field('<span id="dateLabel">Inserção</span>','date',iso(today),'date','max="'+iso(today)+'"')+field('Horário','time',clock(),'time')+wearFields(state)+field('Anéis de reserva','count',3,'number','min="0" max="99"')+field('Avisar quando restar','low',1,'number','min="0" max="99"')+field('Ativar lembretes','enabled',true,'checkbox')+'<button class="action">Revisar datas</button></form>'+guidance
+ main.innerHTML='<div class="welcome">'+mascot+'<div><h1 class="brand">Cadê Meu Anel?</h1><p>Feito com amor pra você. <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21 3 12C-4 3 7-1 12 6 17-1 28 3 21 12Z"/></svg></p></div></div><form id="setup"><label class="group">Como você está hoje?<select name="phase"><option value="in">Já inseri o anel</option><option value="break">Estou na pausa</option><option value="plan">Vou inserir o primeiro anel</option></select></label>'+field('<span id="dateLabel">Inserção</span>','date',iso(today),'date','max="'+iso(today)+'"')+field('Horário','time',clock(),'time')+wearFields(state)+'<details><summary>'+icon('prefs')+'Estoque e lembretes</summary>'+field('Anéis de reserva','count',3,'number','min="0" max="99"')+field('Avisar quando restar','low',1,'number','min="0" max="99"')+field('Ativar lembretes','enabled',true,'checkbox')+'</details><button class="action">Revisar datas</button></form><p class="privacy">Seus dados ficam neste celular.</p>'+guidance
 }
+main.addEventListener('invalid',e=>{
+ const section=e.target.closest('details')
+ if(section)section.open=true
+},true)
 main.addEventListener('change',e=>{
  const f=e.target.form
  if(e.target.name==='phase'){
@@ -335,11 +437,14 @@ function begin(f){
 const scenes=()=>labels.map((name,i)=>button('scene'+i,icon(symbols[i])+name,'','aria-pressed="'+(i===scene)+'"')).join('')
 function render(){
  const intro=!main.firstElementChild
+ const wasDaily=main.classList.contains("daily")
  const oldView=Number(main.dataset.view??view),oldMonth=Number(main.dataset.month??month),oldDay=Number(main.dataset.selected??selected)
  $('#receipt')?.remove()
  Object.assign(main.dataset,{view,month,selected})
  if(!native)$('aside').innerHTML='<h1>Cadê Meu Anel?</h1><p>Explore o ciclo com datas fictícias. Escolha um cenário para começar de novo.</p>'+scenes()+'<small>Protótipo interativo · 27 de maio de 2026<br>Os dados ficam só nesta sessão. Nenhum alerta será enviado.</small>'
  if(!native)$('#scenes').innerHTML=icon('prefs')+'Demonstração · Trocar cenário'
+ main.classList.toggle('daily',!!current()&&view===0)
+ if(native&&wasDaily!==main.classList.contains("daily"))Device.daily(!wasDaily)
  if(!current()){$('nav').innerHTML='';setup();glance();return}
  $('nav').hidden=false
  if(!$('nav button')||view!==oldView)$('nav').innerHTML=['Hoje','Calendário','Ajustes'].map((x,i)=>button('tab'+i,icon(['today','cal','prefs'][i])+x,'',i===view?'aria-current="page"':'')).join('')
@@ -347,37 +452,78 @@ function render(){
  main.scrollTop=0
  if(intro){sweep();glance()}else changeView(oldView,oldMonth,oldDay)
 }
-const tools=()=>'<div class="tools">'+['Humor','Fluxo','Nota','Consulta'].map((x,i)=>button('diary'+i,icon(['mood','drop','note','cal'][i])+x,'')).join('')+'</div>'
+const tools=()=>'<div class="tools">'+['Humor','Fluxo','Nota','Consulta'].map((x,i)=>button('diary'+i,icon(['mood','drop','note','cal'][i])+x,'','aria-label="'+x+'" title="'+x+'"')).join('')+'</div>'
 function entries(n){
  let d=state.diary[n]||{}
  return [d.mood?.join(', '),d.flow,d.note,d.appt?d.time+' · '+d.appt:'',d.event].map((v,i)=>v?'<div class="entry">'+icon(['mood','drop','note','cal','clock'][i])+esc(v)+'</div>':'').join('')
 }
 function dial(c){
- if(c.away)return '<div class="banner warning">Saída registrada. Retorno ou troca ainda sem confirmação. A previsão original foi mantida.</div>'
- if(c.planned!=null)return '<div class="banner">Primeira inserção ainda não confirmada.</div>'
- if(c.pause===0&&c.out!==null)return '<div class="banner">Sem pausa. A nova inserção precisa de confirmação.</div>'
- const pause=c.out!==null, total=pause?c.pause:c.wear, elapsed=today-(c.out??c.start),left=due(c)-today
- const accent=pause?'#68872f':'#14814f',pale=pause?'#e5edc5':'#d4ead8'
- let lines=''
- for(let i=0;i<total;i++)lines+='<path transform="rotate('+360*i/total+' 140 140)" d="M140 15v17" stroke="'+(i<elapsed?accent:pale)+'" stroke-width="'+Math.min(12,510/total)+'" stroke-linecap="round"/>'
- return '<div class="dial"><svg viewBox="0 0 280 280" aria-hidden="true">'+lines+'<circle cx="140" cy="140" r="94" fill="none" stroke="'+pale+'"/></svg><div><span style="color:'+accent+'">'+(pause?'Pausa':'Anel em uso')+'</span><b>'+(left===0?'Hoje':Math.abs(left))+'</b>'+(left===0?'Ação pendente':(Math.abs(left)===1?'dia':'dias')+(left<0?' de atraso':left===1?' restante':' restantes'))+'<div class="muted">'+Math.min(elapsed,total)+' de '+total+' dias</div></div></div>'
+ const paused=c.out!==null, planned=c.planned!=null, left=due(c)-today
+ const total=paused?c.pause:c.wear,elapsed=planned?0:today-(c.out??c.start)
+ const dim=c.away||left<0, hue=dim?'#ffbd96':paused?'#ffdc83':'#c3fb83'
+ const mid=dim?'#ff966f':paused?'#ffc453':'#89ed96'
+ const progress=planned||!total?0:Math.max(0,Math.min(1,elapsed/total))
+ const title=c.away?'Anel fora':planned?'Primeiro anel':paused?total?'Pausa':'Sem pausa':'Anel em uso'
+ const value=c.away?'Fora':left===0?'Hoje':String(Math.abs(left))
+ const suffix=c.away?'retorno pendente':left===0?'ação pendente':(Math.abs(left)===1?'dia':'dias')+(left<0?' de atraso':left===1?' restante':' restantes')
+ const desc=planned?'':Math.min(elapsed,total)+' de '+total+' dias'
+ return `<div class="dial" data-phase="${paused?'break':'wear'}" style="--glow:${hue}">
+  <svg class="halo" viewBox="0 0 340 300" aria-hidden="true">
+   <defs>
+    <linearGradient id="lime" x1="0" y1="0" x2="0.88" y2="1">
+     <stop stop-color="#fffee9"/><stop offset=".26" stop-color="${hue}"/><stop offset=".76" stop-color="${mid}"/><stop offset="1" stop-color="${hue}"/>
+    </linearGradient>
+    <path id="star" d="M0 -13 Q1 -1 10 0 Q1 1 0 13 Q-1 1 -10 0 Q-1 -1 0 -13"/>
+   </defs>
+   <g class="stars" fill="${hue}">
+    <use href="#star" x="34" y="90"/><use href="#star" transform="translate(307 201) scale(.9)"/>
+    <use href="#star" transform="translate(65 251) scale(.56)"/><use href="#star" transform="translate(289 54) scale(.54)"/>
+    <circle cx="50" cy="79" r="2.3"/><circle cx="289" cy="214" r="2"/>
+   </g>
+   <g transform="rotate(-90 170 156)" fill="none">
+    <circle cx="170" cy="156" r="114" stroke="#285c48" stroke-width="23"/>
+    <circle cx="170" cy="156" r="114" stroke="#75a283" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.2 14.126"/>
+    <circle class="trail" cx="170" cy="156" r="114" stroke="url(#lime)" stroke-width="23" stroke-linecap="round" pathLength="100" stroke-dasharray="${progress*100} 101"/>
+    <circle cx="170" cy="156" r="120" stroke="#ffffec" stroke-opacity=".6" stroke-width="2.8" stroke-linecap="round" pathLength="100" stroke-dasharray="${progress*100} 101"/>
+   </g>
+   <g class="bob">
+    <path d="M134 48Q170 34 206 48" stroke="${hue}" stroke-width="24" fill="none" stroke-linecap="round"/>
+    <g class="peepers" stroke="#114332" stroke-width="3.5" fill="#ffffef">
+     <ellipse cx="154" cy="36" rx="16.5" ry="21" transform="rotate(-9 154 36)"/>
+     <ellipse cx="187" cy="34" rx="16" ry="21" transform="rotate(7 187 34)"/>
+     <g class="pupils" fill="#0c3c2e" stroke="none">
+      <ellipse cx="159" cy="39" rx="8" ry="12"/><ellipse cx="192" cy="37" rx="8" ry="12"/>
+      <circle cx="161" cy="34" r="2.6" fill="white"/><circle cx="194" cy="32" r="2.6" fill="white"/>
+     </g>
+    </g>
+   </g>
+  </svg>
+  <div class="reading"><span>${title}</span><b class="${value.length>2?'word':''}">${value}</b><em>${suffix}</em></div>
+  <span class="sr">${desc}</span>
+ </div>`
 }
 function home(){
  const c=current(),out=c.out===null&&c.planned==null,n=due(c),pending=late(c)
  const notice=intervalNotice(c,state.cycles.at(-2))
- const risk=pending||c.review||c.notice||notice||c.planned!=null
  const title=out?'Retirada':'Inserção',now=delay(c)===0
- return '<div class="row"><h1 class="today-title">'+mascot+'Hoje</h1>'+button('edit',icon('edit')+'Editar ciclo')+'</div><p class="date">'+fmt(today,{weekday:'long',day:'numeric',month:'long'})+'</p>'+dial(c)+
- '<div class="row event"><div><h2>'+title+(pending?' pendente':now?' agora':' prevista')+'</h2><p>'+fmt(n)+' às '+dueTime(c)+'</p></div>'+icon('clock')+'</div>'+
- button('record',icon('check')+(out?'Registrar retirada':'Registrar inserção'),'action')+
- (out?'<div class="row">'+button('incident',c.away?'Registrar retorno':'O anel saiu')+button('replace','Registrar troca')+'</div>':'')+
- (pending||now?button('snooze',c.snooze?'Reagendar aviso em 30 min':'Lembrar em 30 min','link full'):'')+
- '<div class="row line"><span class="muted">'+(c.customPause||!c.standard?'Personalizado · ':'')+(c.planned!=null?'Início pendente':(out?'Inserção em ':'Retirada em ')+fmt(c.out??c.start))+'</span>'+(undo?button('undo',icon('undo')+'Desfazer'):button('tab1','Ver ciclo'+icon('right')))+'</div>'+
+ const stamp=fmt(today,{weekday:'short',day:'numeric',month:'short'}).replaceAll('.','')
+ const info=(c.customPause||!c.standard?'Personalizado · ':'')+(c.planned!=null?'Primeira inserção':(out?'Inserção em ':'Retirada em ')+fmt(c.out??c.start))
+ return '<section class="sky"><div class="row skybar"><h1>Hoje</h1><span class="stamp">'+stamp+'</span>'+
+ button('tips',icon('book'),'skybtn','aria-label="Dicas da bula"')+button('edit',icon('edit'),'skybtn','aria-label="Editar ciclo"')+'</div>'+dial(c)+
+ '<div class="when"><h2>'+title+(pending?' pendente':now?' agora':' prevista')+'</h2><p>'+fmt(n)+' às '+dueTime(c)+'</p></div></section>'+
+ '<section class="dashboard">'+
+ (c.away?'<div class="banner warning">Retorno ou troca sem confirmação. Mantivemos a data original.</div>':'')+
+ (c.pause===0&&c.out!==null?'<p>Confirme a nova inserção separadamente.</p>':'')+
+ (pending||notice||c.notice?'<div class="banner warning">'+(pending?reviewText(c,today,clock()):'')+notice+(c.notice?'<div>'+esc(c.notice)+(c.noticePage?leaflet(c.noticePage):'')+'</div>':'')+'</div>':'')+
+ (c.planned!=null&&!pending?'<div class="banner">'+reviewText(c,today,clock())+'</div>':'')+
+ '<div class="row primary">'+button('record',icon('check')+(out?'Registrar retirada':'Registrar inserção'),'action')+
+ (undo?button('undo',icon('undo'),'quiet','aria-label="Desfazer" title="Desfazer"'):'')+'</div>'+
+ (pending||now?button('snooze',c.snooze?'Reagendar em 30 min':'Lembrar em 30 min','link full'):'')+
+ (out?'<div class="minor">'+button('incident',c.away?'Registrar retorno':'O anel saiu')+button('replace','Registrar troca')+'</div>':'')+
  (state.inventory&&state.count<=state.low?'<div class="banner">Estoque baixo · '+state.count+' em estoque</div>':'')+
- (risk?'<div class="banner warning">'+(pending||c.planned!=null?reviewText(c,today,clock()):'')+
- notice+(c.notice?'<div>'+esc(c.notice)+(c.noticePage?leaflet(c.noticePage):'')+'</div>':pending||notice||c.planned!=null?'':'Confira as datas registradas e sua prescrição.')+'</div>'+guidance:'')+
- (c.out!==null?tipsLink:'')+
- '<h2 class="group">Diário de hoje</h2>'+tools()+entries(today)+'<div id="permissions">'+deviceStatus()+'</div>'+(risk?'':guidance)+(c.out===null?tipsLink:'')
+ '<div class="journal"><h2>Diário</h2>'+tools()+'</div>'+entries(today)+
+ '<div id="permissions">'+deviceStatus()+'</div>'+
+ '<details class="more"><summary>Sobre este ciclo</summary><p>'+info+'</p>'+button('tab1','Ver calendário'+icon('right'))+guidance+'</details></section>'
 }
 function projected(n){
  const c=current()
@@ -412,17 +558,17 @@ function calendar(){
  const future=projected(selected)
  if(future?.start===selected&&selected!==due(active))events.push('<p>Inserção prevista</p>')
  if(future&&due(future)===selected)events.push('<p>Retirada prevista</p>')
- return '<div class="row"><h1>Calendário</h1>'+button('now','Hoje')+'</div><div class="row month">'+button('prev',icon('left'),'','aria-label="Mês anterior"')+'<h2>'+fmt(start,{month:'long',year:'numeric'})+'</h2>'+button('next',icon('right'),'','aria-label="Próximo mês"')+'</div><div class="grid">'+[...'DSTQQSS'].map(s=>'<span class="muted">'+s+'</span>').join('')+cells+'</div><div class="keys"><span>Em uso</span><span>Pausa</span>• Diário</div><small>Tracejado indica previsão.</small><div class="group row"><h2>'+fmt(selected)+'</h2>'+button('history','Histórico')+'</div>'+events.join('')+(entries(selected)||'<p class="muted">Diário sem registros.</p>')+tools()
+ return '<div class="row"><h1>Calendário</h1>'+button('now','Hoje')+'</div><div class="row month">'+button('prev',icon('left'),'','aria-label="Mês anterior"')+'<h2>'+fmt(start,{month:'long',year:'numeric'})+'</h2>'+button('next',icon('right'),'','aria-label="Próximo mês"')+'</div><div class="grid">'+[...'DSTQQSS'].map(s=>'<span class="muted">'+s+'</span>').join('')+cells+'</div><div class="keys"><span>Em uso</span><span>Pausa</span>• Diário</div><small>Sublinhado = previsão</small><div class="group row"><h2>'+fmt(selected)+'</h2>'+button('history','Histórico')+'</div>'+events.join('')+(entries(selected)||'<p class="muted">Sem registros.</p>')+tools()
 }
 function settings(){
- return '<h1>Ajustes</h1><form id="prefs">'+wearFields(state)+'<h2 class="group">Lembretes</h2>'+field('Ativar lembretes','enabled',state.enabled,'checkbox')+
+ return '<h1>Ajustes</h1><form id="prefs">'+wearFields(state)+'<details><summary>'+icon('clock')+'Lembretes</summary>'+field('Ativar lembretes','enabled',state.enabled,'checkbox')+
  '<div class="custom" '+(state.standard?'hidden':'')+'>'+field('Inserção','inTime',state.inTime,'time')+field('Retirada','outTime',state.outTime,'time')+'</div>'+
- '<p class="muted">No modo NuvaRing®, o lembrete segue o horário registrado. O app usa o fuso local do celular.</p>'+
+ '<p class="muted">NuvaRing® usa a hora registrada no fuso do celular.</p>'+
  field('Avisar 24 horas antes','preview',state.preview,'checkbox')+field('Repetir a cada 30 min por até 3 h','repeat',state.repeat,'checkbox')+
- '<label>Mensagem discreta<textarea name="message" maxlength="100" rows="2" placeholder="Você tem um registro pendente. Abra o app.">'+esc(state.message)+'</textarea></label><div id="permissions">'+deviceStatus()+'</div>'+
- (native?'<h2 class="group">Tela inicial</h2><p class="muted">O widget mostra a contagem. Ao ampliar, a ação e o horário ficam visíveis na tela inicial.</p>'+button('pin',icon('plus')+'Adicionar widget'):'')+
- '<h2 class="group">Estoque</h2>'+field('Aviso de estoque baixo','inventory',state.inventory,'checkbox')+field('Anéis disponíveis','count',state.count,'number','min="0" max="99"')+field('Avisar quando restarem','low',state.low,'number','min="0" max="99"')+
- '<button class="action">Salvar ajustes</button><p class="muted group">'+(native?'Sem conta e sem cópia na nuvem. Desinstalar o app apaga os dados locais.':'Dados de demonstração. Nenhum alerta será enviado.')+'</p></form>'+guidance
+ '<label>Mensagem discreta<textarea name="message" maxlength="100" rows="2" placeholder="Você tem um registro pendente. Abra o app.">'+esc(state.message)+'</textarea></label></details><div id="permissions">'+deviceStatus()+'</div>'+
+ (native?'<details><summary>'+icon('today')+'Widget</summary><p class="muted">Ao ampliar o widget, a ação e o horário aparecem na tela inicial.</p>'+button('pin',icon('plus')+'Adicionar widget')+'</details>':'')+
+ '<details><summary>'+icon('plus')+'Estoque</summary>'+field('Aviso de estoque baixo','inventory',state.inventory,'checkbox')+field('Anéis disponíveis','count',state.count,'number','min="0" max="99"')+field('Avisar quando restarem','low',state.low,'number','min="0" max="99"')+
+ '</details><button class="action">Salvar ajustes</button><p class="muted group">'+(native?'Desinstalar o app apaga os registros locais.':'Dados de demonstração. Nenhum alerta será enviado.')+'</p></form>'+guidance
 }
 function show(title,body,submit,action,closeLabel='Cancelar'){
  if(modal.open)modal.close()
@@ -558,12 +704,13 @@ function diary(i){
  })
 }
 document.addEventListener('click',e=>{
+ if(e.target.closest('.dial')){sweep();return}
  if(e.target.closest('.mascot')){glance();return}
  const a=e.target.closest('[data-do]')?.dataset.do;if(!a)return
  if(a==='close')return modal.close()
  if(a==='tips')return openTips()
  if(a==='scenes')return show('Demonstração','<p>Trocar de cenário reinicia os dados fictícios. Os lembretes são simulados.</p>'+scenes())
- if(a.startsWith('scene')){modal.close();return reset(+a.slice(5))}
+ if(a.startsWith('scene')){modal.close();reset(+a.slice(5));sweep();return}
  if(a.startsWith('bula')){
  const page=Number(a.slice(4))||12
  if(native)Device.leaflet(page)
@@ -636,7 +783,7 @@ window.refreshDevice=()=>{
  systemMotion=Device.motion()
  if(!state||!current())return
  if(!modal.open&&today!==localDay()){today=localDay();selected=today;month=0;render()}
- else if(!modal.open&&view!==2&&due(current())<=today){const y=main.scrollTop;render();main.scrollTop=y}
+ else if(!modal.open&&view!==2&&due(current())<=today&&!main.querySelector('details[open]')){const y=main.scrollTop;render();main.scrollTop=y}
  else if($('#permissions'))$('#permissions').innerHTML=deviceStatus()
 }
 if(native){

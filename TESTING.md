@@ -15,6 +15,7 @@ pid=$(adb shell pidof br.app.madu.ciclo | tr -d '\r')
 adb forward tcp:9228 localabstract:webview_devtools_remote_$pid
 node tests/emulator.mjs fixture
 node tests/emulator.mjs sample
+node tests/emulator.mjs tour
 node tests/emulator.mjs due
 adb forward --remove tcp:9228
 adb install -r CadeMeuAnel.apk
@@ -27,4 +28,5 @@ The due fixture sets a removal time roughly one to two minutes ahead. With exact
 
 
 The tests do not establish clinical safety or guarantee notification delivery on physical devices.
+
 The tour mode of the emulator test runs the main workflow with motion enabled on the QA build. It reports requestAnimationFrame timing while animations are active. These intervals are a WebView rendering proxy, not physical display measurements. The browser suite exercises both reduced and enabled motion and checks that notifications and undo survive opening a tip. To check the launcher integration, use Settings in the running app to pin a widget. Resize horizontally, record a removal and compare the next date with the full app. Tap the widget to reopen Hoje.
